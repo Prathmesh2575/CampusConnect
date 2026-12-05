@@ -1,0 +1,32 @@
+
+# Dependencies
+node_modules/
+
+# Environment variables and credentials
+.env
+.env.*
+*.env
+!.env.example
+atlas-credentials.env
+
+# Personal passwords
+imp pass.txt
+
+# Production build
+dist/
+build/
+
+# Testing
+coverage/
+
+# Log files
+*.log
+npm-debug.log*
+
+# Editor files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db

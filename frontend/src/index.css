@@ -1,0 +1,124 @@
+
+/* Global color variables */
+
+:root {
+    --primary-color: #2563eb;
+    --dark-color: #0f172a;
+    --background-color: #f8fafc;
+    --text-color: #1e293b;
+}
+
+/* Global styling */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+#root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* Navbar */
+
+.navbar {
+    background-color: var(--dark-color) !important;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+/* Cards */
+
+.card {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.08);
+}
+
+/* Buttons */
+
+.btn {
+    border-radius: 7px;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* Form inputs */
+
+.form-control,
+.form-select {
+    border-radius: 7px;
+    min-height: 42px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Tables */
+
+.table {
+    background-color: white;
+}
+
+.table-responsive {
+    border-radius: 10px;
+}
+
+/* Status badges */
+
+.badge {
+    font-weight: 500;
+}
+
+/* Footer */
+
+footer {
+    background-color: var(--dark-color);
+    color: white;
+    margin-top: auto;
+}
+
+/* Mobile responsive styling */
+
+@media (max-width: 576px) {
+
+    h1 {
+        font-size: 1.9rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .card-body {
+        padding: 1rem;
+    }
+
+}
