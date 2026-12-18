@@ -26,8 +26,12 @@ const {
 
 dotenv.config();
 
-if (!process.env.MONGO_URI || !process.env.JWT_SECRET) {
-    console.error("Required environment variables are missing");
+const missing = [];
+if (!process.env.MONGO_URI) missing.push("MONGO_URI");
+if (!process.env.JWT_SECRET) missing.push("JWT_SECRET");
+
+if (missing.length > 0) {
+    console.error(`Required environment variables are missing: ${missing.join(", ")}`);
     process.exit(1);
 }
 
@@ -128,4 +132,3 @@ const startServer = async () => {
 };
 
 startServer();
-

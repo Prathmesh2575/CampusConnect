@@ -18,7 +18,9 @@ const createAdmin = async () => {
 
         // Validate admin credentials
         if (!name || !email || !password) {
-            throw new Error("Admin credentials are missing");
+            throw new Error(
+                "Admin credentials are missing: ADMIN_NAME, ADMIN_EMAIL and ADMIN_PASSWORD are required"
+            );
         }
 
         if (
