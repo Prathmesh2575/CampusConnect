@@ -23,14 +23,22 @@ function MyApplications() {
                     "/applications/my"
                 );
 
-                setApplications(
-                    response.data.applications
-                );
+                // Handle both API response formats
+                const data = Array.isArray(response.data)
+                    ? response.data
+                    : response.data?.applications;
+
+                if (!Array.isArray(data)) {
+                    throw new Error("Invalid applications response");
+                }
+
+                setApplications(data);
 
             } catch (error) {
 
                 setError(
                     error.response?.data?.message ||
+                    error.message ||
                     "Unable to fetch applications"
                 );
 
@@ -42,6 +50,22 @@ function MyApplications() {
         fetchApplications();
 
     }, []);
+
+    // Loading state
+    if (loading) {
+        return <Loader message="Loading applications..." />;
+    }
+
+    // Error state
+    if (error) {
+        return (
+            <div className="container py-5">
+                <div className="alert alert-danger">
+                    {error}
+                </div>
+            </div>
+        );
+    }
 
     // Calculate statistics
     const total = applications.length;
@@ -64,20 +88,6 @@ function MyApplications() {
             filter === "All" ||
             application.status === filter
     );
-
-    if (loading) {
-    return <Loader message="Loading applications..." />;
-}
-
-    if (error) {
-        return (
-            <div className="container py-5">
-                <div className="alert alert-danger">
-                    {error}
-                </div>
-            </div>
-        );
-    }
 
     return (
         <div className="container py-5">
