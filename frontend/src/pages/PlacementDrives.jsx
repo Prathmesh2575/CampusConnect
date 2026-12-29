@@ -1,10 +1,10 @@
-
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Loader from "../components/Loader";
 import API from "../services/api";
 import JobCard from "../components/JobCard";
 import EligibilityStatus from "../components/EligibilityStatus";
+import AIInterviewPrep from "../components/AIInterviewPrep";
 
 function PlacementDrives() {
 
@@ -25,6 +25,7 @@ function PlacementDrives() {
     const [error, setError] = useState("");
 
     // Application state variables
+
     const [appliedJobIds, setAppliedJobIds] = useState([]);
     const [applyingJobId, setApplyingJobId] = useState(null);
     const [applicationsLoading, setApplicationsLoading] = useState(true);
@@ -39,6 +40,7 @@ function PlacementDrives() {
     useEffect(() => {
 
         const fetchJobs = async () => {
+
             try {
 
                 const response = await API.get(
@@ -67,7 +69,9 @@ function PlacementDrives() {
                 );
 
             } finally {
+
                 setLoading(false);
+
             }
         };
 
@@ -82,6 +86,7 @@ function PlacementDrives() {
     useEffect(() => {
 
         const fetchApplications = async () => {
+
             try {
 
                 const response = await API.get(
@@ -158,6 +163,7 @@ function PlacementDrives() {
             );
 
             // Update applied jobs immediately
+
             setAppliedJobIds(previousIds => [
                 ...new Set([...previousIds, String(jobId)])
             ]);
@@ -165,6 +171,7 @@ function PlacementDrives() {
         } catch (err) {
 
             // Handle duplicate applications
+
             if (err.response?.status === 409) {
 
                 setAppliedJobIds(previousIds => [
@@ -208,6 +215,7 @@ function PlacementDrives() {
             );
 
         return matchesSearch && matchesEligibility;
+
     });
 
     // ========================================
@@ -215,21 +223,31 @@ function PlacementDrives() {
     // ========================================
 
     if (loading) {
-    return <Loader message="Checking placement eligibility..." />;
-}
+
+        return (
+            <Loader message="Checking placement eligibility..." />
+        );
+
+    }
+
     // ========================================
     // 6. ERROR STATE
     // ========================================
 
     if (error) {
+
         return (
+
             <div className="container py-5">
 
                 <div className="alert alert-danger">
+
                     {error}
+
                 </div>
 
             </div>
+
         );
     }
 
@@ -238,6 +256,7 @@ function PlacementDrives() {
     // ========================================
 
     return (
+
         <div className="container py-5">
 
             <h2 className="fw-bold">
@@ -483,6 +502,10 @@ function PlacementDrives() {
 
                                 )}
 
+                                {/* AI Interview Preparation */}
+
+                                <AIInterviewPrep job={job} />
+
                             </JobCard>
 
                         </div>
@@ -515,6 +538,7 @@ function PlacementDrives() {
             </Link>
 
         </div>
+
     );
 }
 

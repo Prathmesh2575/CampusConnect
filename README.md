@@ -1,7 +1,8 @@
-
 # CampusConnect – Campus Placement Management System
 
 CampusConnect is a full-stack MERN application designed to simplify campus placement activities by connecting students and placement administrators through a centralized platform.
+
+CampusConnect also integrates Google Gemini AI to generate role-specific interview preparation guides based on placement drive requirements and technical skills. The AI feature has been tested locally; production verification is pending.
 
 This existing project was enhanced for the Frigga Cloud Software Developer Intern technical assessment using the Code0 VS Code extension.
 
@@ -39,6 +40,17 @@ CampusConnect addresses these challenges by providing a centralized platform for
 - Manage student applications.
 - Update application status.
 
+### AI Interview Preparation Module
+
+- Role-specific technical questions with answers.
+- Coding practice questions with hints.
+- HR interview questions and preparation tips.
+- Important technical preparation topics and a three-day roadmap.
+- Dynamic generation based on placement drive details.
+- Markdown rendering in a scrollable React modal.
+- Loading indicators, error handling and temporary in-memory guide reuse.
+- Available to authenticated students regardless of placement eligibility.
+
 ### Security
 
 - JWT-based authentication.
@@ -63,6 +75,9 @@ CampusConnect addresses these challenges by providing a centralized platform for
 | Routing | React Router |
 | API Testing | Postman |
 | Version Control | Git, GitHub |
+| Generative AI | Google Gemini API |
+| AI SDK | @google/genai |
+| AI Content Rendering | React Markdown |
 | AI Development Tool | Code0 |
 | Frontend Deployment | Vercel |
 
@@ -87,6 +102,35 @@ MongoDB Atlas
 ```
 
 The frontend manages user interactions, the backend handles business logic and authentication, and MongoDB stores application data.
+
+## AI Interview Preparation Architecture
+
+```text
+Student → React (Prepare with AI)
+    → POST /api/ai/interview-prep/:jobId
+    → AI rate limiter → JWT authentication → Student authorization
+    → Job ID validation → MongoDB placement drive lookup
+    → AI controller → Google Gemini API
+    → JSON response → React Markdown interview guide
+```
+
+The backend constructs a prompt using the company name, job role, description and required skills. Student personal data and credentials are not included in the prompt.
+
+### AI API Endpoint
+
+`POST /api/ai/interview-prep/:jobId`
+
+Requires a valid student JWT in the Authorization header (`Bearer <token>`). No request body is required.
+
+### AI Security and Reliability
+
+- Gemini API key stored on the backend only.
+- Student-only access and JWT authentication.
+- AI-specific rate limit of five requests per IP address per 15 minutes.
+- Job ID validation and missing-job handling.
+- Restricted Markdown rendering: raw HTML, images and links are not rendered.
+- Error handling for empty responses, service failures and quota limits.
+- AI content is intended for practice, may contain inaccuracies and does not represent verified company interview questions.
 
 ## Project Structure
 
@@ -145,6 +189,7 @@ The backend also revalidates eligibility when an application is submitted and pr
 - npm
 - Git
 - MongoDB Atlas account or MongoDB instance
+- Google Gemini API key (for AI interview preparation)
 
 ### 1. Clone the Repository
 
@@ -179,6 +224,7 @@ ADMIN_EMAIL=admin@example.com
 ADMIN_PASSWORD=your_strong_password
 NODE_ENV=development
 CLIENT_URL=http://localhost:5173
+GEMINI_API_KEY=your_gemini_api_key_here
 ```
 
 Replace the placeholder values with your own configuration.
@@ -258,6 +304,10 @@ Open http://localhost:5173 in your browser.
 
 ![Admin Dashboard](screenshots/admin-dashboard.png)
 
+### AI Interview Preparation
+
+![AI Interview Preparation](screenshots/ai-interview-preparation.png)
+
 ## Testing and Debugging
 
 The project uses manual application testing, Postman API testing, terminal logs and Git diff reviews for verification.
@@ -274,6 +324,18 @@ The project uses manual application testing, Postman API testing, terminal logs 
 | Configuration code review | Completed |
 | Sensitive file ignore rules | Verified |
 | Sensitive filenames in Git history | No matches found |
+
+### AI Integration Verification
+
+| Test | Result |
+|---|---|
+| Gemini API connection | Passed locally |
+| Authenticated AI endpoint (Postman) | Passed locally |
+| React AI guide generation and Markdown rendering | Passed locally |
+| Frontend production build | Passed (bundle size warning) |
+| Frontend npm audit | 0 vulnerabilities at time of testing |
+| Backend dependency audit and negative AI security tests | Final verification pending |
+| Production AI deployment | Verification pending |
 
 ### Functional Testing Scenarios
 
@@ -390,6 +452,8 @@ Through this project and its assessment-specific enhancements, I gained practica
 - Application testing and debugging.
 - Secure environment configuration.
 - AI-assisted software development.
+- Generative AI API integration and prompt construction.
+- Secure server-side AI integration and Markdown rendering.
 - Git and GitHub workflows.
 
 ## Developer

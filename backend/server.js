@@ -1,4 +1,3 @@
-
 const dns = require("node:dns");
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
@@ -8,6 +7,8 @@ const cors = require("cors");
 const helmet = require("helmet");
 const { rateLimit } = require("express-rate-limit");
 
+dotenv.config();
+
 const connectDB = require("./config/db");
 
 const authRoutes = require("./routes/authRoutes");
@@ -16,6 +17,7 @@ const adminRoutes = require("./routes/adminRoutes");
 const jobRoutes = require("./routes/jobRoutes");
 const eligibilityRoutes = require("./routes/eligibilityRoutes");
 const applicationRoutes = require("./routes/applicationRoutes");
+const aiRoutes = require("./routes/aiRoutes");
 
 const Application = require("./models/Application");
 
@@ -24,9 +26,8 @@ const {
     errorHandler
 } = require("./middleware/errorMiddleware");
 
-dotenv.config();
-
 const missing = [];
+
 if (!process.env.MONGO_URI) missing.push("MONGO_URI");
 if (!process.env.JWT_SECRET) missing.push("JWT_SECRET");
 
@@ -88,6 +89,7 @@ app.use("/api/admin", adminRoutes);
 app.use("/api/jobs", jobRoutes);
 app.use("/api/eligibility", eligibilityRoutes);
 app.use("/api/applications", applicationRoutes);
+app.use("/api/ai", aiRoutes);
 
 // Health check
 
@@ -112,9 +114,7 @@ app.use(errorHandler);
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
-
     try {
-
         await connectDB();
 
         await Application.createIndexes();
@@ -124,10 +124,8 @@ const startServer = async () => {
         });
 
     } catch (error) {
-
         console.error("Server startup failed:", error.message);
         process.exit(1);
-
     }
 };
 
